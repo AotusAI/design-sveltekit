@@ -1,0 +1,18 @@
+{
+  "adapter": "sveltekit",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "title",
+          "expect": "src/routes/+page.svelte:2"
+        },
+        {
+          "id": "badge",
+          "expect": "src/lib/components/Badge.svelte:2"
+        }
+      ]
+    }
+  ]
+}

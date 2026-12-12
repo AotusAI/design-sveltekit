@@ -1,0 +1,98 @@
+{
+  "id": "sveltekit",
+  "name": "SvelteKit",
+  "version": "1.0.0",
+  "tier": 2,
+  "beats": [
+    "react-vite",
+    "html-tailwind"
+  ],
+  "description": "SvelteKit and Svelte 5 on Vite.",
+  "detect": {
+    "files": [
+      "svelte.config.{js,mjs,ts}"
+    ],
+    "deps": [
+      "@sveltejs/kit",
+      "svelte"
+    ],
+    "weights": {
+      "file": 0.4,
+      "dep": 0.4
+    }
+  },
+  "devServer": {
+    "command": "npm run dev",
+    "url": "http://localhost:5173",
+    "alternatives": [
+      {
+        "when": "pnpm-lock.yaml",
+        "command": "pnpm run dev"
+      },
+      {
+        "when": "yarn.lock",
+        "command": "yarn dev"
+      },
+      {
+        "when": "bun.lock{,b}",
+        "command": "bun run dev"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "devtools",
+      "hook": "svelte-meta"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "src/lib/**/*.svelte",
+      "src/components/**/*.svelte"
+    ],
+    "exclude": [
+      "**/*.test.*"
+    ],
+    "kind": "svelte-component"
+  },
+  "styling": [
+    {
+      "glob": "*.svelte",
+      "kind": "template-class"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "src/app.css"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "npm run build"
+    ],
+    "outputGlobs": [
+      "build/**/*.{js,html}",
+      ".svelte-kit/output/**/*.{js,html}"
+    ],
+    "forbidden": [
+      "__svelte_meta"
+    ]
+  },
+  "promote": {
+    "routeFile": "src/routes/{route}/+page.svelte",
+    "indexFile": "src/routes/+page.svelte",
+    "componentFile": "src/lib/components/{name}.svelte",
+    "assetDir": "static/assets/",
+    "assetUrl": "/assets/",
+    "fontDir": "static/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "src/fonts.css",
+    "motion": "css",
+    "rules": "Write Svelte 5 components with runes. Import components from $lib/components. Reuse components from components.json."
+  },
+  "editRulesFile": "skills/sveltekit-design/SKILL.md"
+}
