@@ -14,5 +14,17 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "package.json": "{\n  \"name\": \"fixture\",\n  \"private\": true,\n  \"devDependencies\": {\n    \"@sveltejs/kit\": \"2.40.0\",\n    \"svelte\": \"5.38.0\",\n    \"vite\": \"7.1.0\"\n  }\n}\n",
+    "src/lib/components/Badge.svelte": "<span>\n  New in version five\n</span>\n",
+    "src/routes/+page.svelte": "<main>\n  <h1>Svelte landing</h1>\n</main>\n",
+    "svelte.config.js": "export default {};\n"
+  },
+  "production": {
+    "build/index.html": "<!doctype html><h1>Svelte landing</h1>\n"
+  },
+  "rendered": {
+    "index.html": "<main><h1 id=\"title\">Svelte landing</h1><span id=\"badge\">New in version five</span></main>\n"
+  }
 }
